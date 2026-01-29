@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+evtx:
+  service:
+    url: http://evtx-service:8081
+    timeoutMs: 30000
+    retry:
+      maxAttempts: 3
+      waitDuration: 1000
+    circuitBreaker:
+      enabled: true
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10000
+      slidingWindowSize: 10
+
+spring:
+  application:
+    name: simple-evtx
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+logging:
+  level:
+    com.example.simpleevtx: DEBUG
+    org.springframework.web: INFO
+    io.netty: INFO

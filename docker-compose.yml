@@ -1,0 +1,61 @@
+services:
+  evtx-service:
+    build:
+      context: ./evtx-service
+      dockerfile: Dockerfile
+    container_name: evtx-parser-service
+    ports:
+      - "8081:8081"
+    networks:
+      - evtx-network
+    volumes:
+      - evtx-uploads:/uploads
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  spring-boot-app:
+    build:
+      context: ./spring-boot-app
+      dockerfile: Dockerfile
+    container_name: simple-evtx-app
+    ports:
+      - "8080:8080"
+    networks:
+      - evtx-network
+    volumes:
+      - evtx-uploads:/uploads
+    environment:
+      - EVTX_SERVICE_URL=http://evtx-service:8081
+      - EVTX_SERVICE_TIMEOUT_MS=30000
+    depends_on:
+      - evtx-service
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  evtx-network:
+    driver: bridge
+
+volumes:
+  evtx-uploads:
+    driver: local

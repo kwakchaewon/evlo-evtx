@@ -1,0 +1,9 @@
+evtx:
+  service:
+    url: http://localhost:8081
+    timeoutMs: 5000
+    retry:
+      maxAttempts: 1
+      waitDuration: 100
+    circuitBreaker:
+      enabled: false
