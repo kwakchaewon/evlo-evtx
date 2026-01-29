@@ -38,13 +38,13 @@ fi
 
 # Docker 이미지 빌드
 echo "Docker 이미지 빌드 중..."
-docker-compose build
+docker-compose -f docs/docker-compose.yml build
 
 echo ""
 echo "=== 설정 완료 ==="
 echo ""
 echo "서비스를 시작하려면 다음 명령어를 실행하세요:"
-echo "  docker-compose up -d"
+echo "  docker-compose -f docs/docker-compose.yml up -d"
 echo ""
 echo "또는 Makefile을 사용하세요:"
 echo "  make up"

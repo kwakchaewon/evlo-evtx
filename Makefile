@@ -1,3 +1,4 @@
+COMPOSE := docker-compose -f docs/docker-compose.yml
 .PHONY: help build up down logs clean test
 
 help: ## 도움말 표시
@@ -5,25 +6,25 @@ help: ## 도움말 표시
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-15s %s\n", $$1, $$2}'
 
 build: ## 모든 서비스 빌드
-	docker-compose build
+	$(COMPOSE) build
 
 up: ## 서비스 시작
-	docker-compose up -d
+	$(COMPOSE) up -d
 
 down: ## 서비스 중지
-	docker-compose down
+	$(COMPOSE) down
 
 logs: ## 로그 확인
-	docker-compose logs -f
+	$(COMPOSE) logs -f
 
 logs-python: ## Python 서비스 로그 확인
-	docker-compose logs -f evtx-service
+	$(COMPOSE) logs -f evtx-service
 
 logs-spring: ## Spring Boot 서비스 로그 확인
-	docker-compose logs -f spring-boot-app
+	$(COMPOSE) logs -f spring-boot-app
 
 clean: ## 컨테이너 및 볼륨 정리
-	docker-compose down -v
+	$(COMPOSE) down -v
 	docker system prune -f
 
 test: ## 테스트 실행
@@ -33,7 +34,7 @@ test: ## 테스트 실행
 	cd spring-boot-app && mvn test
 
 restart: ## 서비스 재시작
-	docker-compose restart
+	$(COMPOSE) restart
 
 ps: ## 실행 중인 서비스 확인
-	docker-compose ps
+	$(COMPOSE) ps

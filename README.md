@@ -13,6 +13,7 @@ Python EVTX 파서 서비스와 Spring Boot API를 Docker Compose로 함께 실�
 - [API 사용법](#api-사용법)
 - [설정](#설정)
 - [프로젝트 구조](#프로젝트-구조)
+- [문서 (docs)](#문서-docs)
 - [개발 및 테스트](#개발-및-테스트)
 - [트러블슈팅](#트러블슈팅)
 
@@ -42,8 +43,8 @@ Python EVTX 파서 서비스와 Spring Boot API를 Docker Compose로 함께 실�
 ### 1. Docker Compose로 한 번에 실행 (권장)
 
 ```bash
-# 프로젝트 루트에서
-docker-compose up -d
+# 프로젝트 루트에서 (Compose 파일: docs/docker-compose.yml)
+docker-compose -f docs/docker-compose.yml up -d
 ```
 
 - `evtx-service`: http://localhost:8081  
@@ -52,10 +53,12 @@ docker-compose up -d
 빌드까지 포함하려면:
 
 ```bash
-docker-compose up -d --build
+docker-compose -f docs/docker-compose.yml up -d --build
 ```
 
 ### 2. Makefile 사용 (선택)
+
+`make` 는 `docs/docker-compose.yml` 을 사용합니다.
 
 ```bash
 make build    # 이미지 빌드
@@ -209,6 +212,10 @@ Docker Compose 환경 변수 예:
 
 ```
 simple-evtx/
+├── docs/                      # 문서 및 Compose 설정
+│   ├── README.md              # docs 인덱스
+│   ├── TODO.md                # TODO 및 구현 현황
+│   └── docker-compose.yml     # Docker Compose 정의
 ├── evtx-service/              # Python EVTX 파싱 서비스
 │   ├── app/
 │   │   ├── __init__.py
@@ -230,13 +237,22 @@ simple-evtx/
 │   └── Dockerfile
 ├── scripts/
 │   ├── setup.sh               # 초기 설정 (의존성, Docker 빌드)
+│   ├── git-push-init.ps1      # Git 초기화 및 원격 푸시
 │   ├── test-api.sh            # API 테스트 (Bash)
 │   └── test-api.ps1           # API 테스트 (PowerShell)
-├── docker-compose.yml
 ├── Makefile
-├── TODO.md
 └── README.md
 ```
+
+---
+
+## 문서 (docs)
+
+| 경로 | 설명 |
+|------|------|
+| [docs/README.md](docs/README.md) | docs 인덱스 |
+| [docs/TODO.md](docs/TODO.md) | TODO 및 구현 현황 |
+| [docs/docker-compose.yml](docs/docker-compose.yml) | Docker Compose 정의 |
 
 ---
 
@@ -274,8 +290,9 @@ mvn test
 ### 로그
 
 ```bash
-docker-compose logs -f evtx-service
-docker-compose logs -f spring-boot-app
+docker-compose -f docs/docker-compose.yml logs -f evtx-service
+docker-compose -f docs/docker-compose.yml logs -f spring-boot-app
+# 또는 make logs / make logs-python / make logs-spring
 ```
 
 ---
@@ -286,7 +303,7 @@ docker-compose logs -f spring-boot-app
 |------|----------------|
 | `docker daemon is not running` | Docker Desktop 실행 후 `docker info` 로 확인 |
 | `python-evtx` 버전 오류 | `evtx-service/requirements.txt` 에서 `python-evtx==0.8.1` 사용 (PyPI 기준) |
-| `evtx-parser-service` 바로 종료 | `docker-compose logs evtx-service` 로 스택트레이스 확인. import 오류면 `Evtx.Evtx` / `log.records()` 사용 여부 점검 |
+| `evtx-parser-service` 바로 종료 | `docker-compose -f docs/docker-compose.yml logs evtx-service` 로 스택트레이스 확인. import 오류면 `Evtx.Evtx` / `log.records()` 사용 여부 점검 |
 | `docker-compose up -d` 무한 대기 | `depends_on` 에 `condition: service_healthy` 사용 시 헬스체크 실패하면 대기함. 제거 후 컨테이너 생성만으로 기동하도록 변경 |
 | Spring Boot에서 evtx-service 연결 실패 | evtx-service가 먼저 떠 있는지 확인. Docker 내부면 `EVTX_SERVICE_URL=http://evtx-service:8081` 유지 |
 
