@@ -252,6 +252,7 @@ simple-evtx/
 |------|------|
 | [docs/README.md](docs/README.md) | docs 인덱스 |
 | [docs/TODO.md](docs/TODO.md) | TODO 및 구현 현황 |
+| [docs/SPRING_INTEGRATION_MANUAL.md](docs/SPRING_INTEGRATION_MANUAL.md) | **Spring 연동 메뉴얼** |
 | [docs/docker-compose.yml](docs/docker-compose.yml) | Docker Compose 정의 |
 
 ---

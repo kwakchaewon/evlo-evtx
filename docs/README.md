@@ -6,6 +6,7 @@
 |------|------|
 | [README.md](README.md) | docs 인덱스 (이 파일) |
 | [TODO.md](TODO.md) | TODO 및 구현 현황 |
+| [SPRING_INTEGRATION_MANUAL.md](SPRING_INTEGRATION_MANUAL.md) | **Spring 연동 메뉴얼** (evtx-service API, 설정, WebClient 예시) |
 | [docker-compose.yml](docker-compose.yml) | Docker Compose 정의 (evtx-service, spring-boot-app) |
 
 ## Docker Compose 사용
